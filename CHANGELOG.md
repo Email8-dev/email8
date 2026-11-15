@@ -153,7 +153,7 @@ All notable changes to the email8 vertical are documented here.
   `RegistryService` now carries `fixed_port`/`upgrade_stop_first`/`extra_env`
   through enroll into the live catalog; mta `queue_events` claim query
   parameter-index bug fixed.
-- **Email8:Gate design approved** (Epic 7 stories 7.1-7.6 in BACKLOG;
+- **Email8:Gate design approved** (design doc
   `design/sentin8-email8-gate-technical-design.md`) - a stateless L4 TCP
   passthrough owning the well-known mail ports (25/587/465/143/993/110/995/4190),
   forwarding to Active mta/access instances from the captain Valkey registry.
@@ -194,10 +194,10 @@ ions run the DNSBL gate (ip/helo/from/to scopes) against configured zones via th
 e system resolver.
 
 ### Fixed
-- All previously stale BACKLOG marks corrected to their actual implementation st
-ate (1.7 Valkey limits, 2.7 ACL grant API, 3.4 ARC, 3.9 ARF viewer, 4.5 groupwar
-e JMAP, 4.9 VAPID ES256, 4.11 milters, 5.2 DNSBL wiring, 5.4 training worker, 5.
-5 greylist+ham, 5.8 audit, 5.9 stat, 2.13 BFF proxy, 3.6 DANE, 3.11 chaining).
+- All previously stale implementation-state marks corrected to their actual
+  state (1.7 Valkey limits, 2.7 ACL grant API, 3.4 ARC, 3.9 ARF viewer, 4.5 groupware
+  JMAP, 4.9 VAPID ES256, 4.11 milters, 5.2 DNSBL wiring, 5.4 training worker, 5.5
+  greylist+ham, 5.8 audit, 5.9 stat, 2.13 BFF proxy, 3.6 DANE, 3.11 chaining).
 
 ## [0.2.0] - 2026-09-02
 
@@ -224,7 +224,7 @@ e JMAP, 4.9 VAPID ES256, 4.11 milters, 5.2 DNSBL wiring, 5.4 training worker, 5.
 - FTRL classifier learned inverted weights (missing z-accumulator; sign error in the L1 solve) - now a correct FTRL-Proximal with persisted `zs` state.
 - IMAP receiver now surfaces literal bytes (`Element::Literal`) instead of discarding them - APPEND bodies reach the session layer.
 
-### Known limitations (tracked in BACKLOG.md)
+### Known limitations (design gaps, documented in the design docs)
 - Raw-TCP STARTTLS wrap is platform gap G1 (TLS terminates via the listener shim).
 - VAPID ES256 signer is stubbed (header layout pinned by test); full JWT signing with the env's VAPID key is pending.
 - DANE (DNSSEC chain validation), JMAP groupware objects (Calendar/ContactCard), milters client, greylisting, audit events, and stat dashboards remain P2.
@@ -246,6 +246,6 @@ e JMAP, 4.9 VAPID ES256, 4.11 milters, 5.2 DNSBL wiring, 5.4 training worker, 5.
 - **Sentin8 platform integration** - RLS on every tenant table (`env_id` + `account_id` with admin bypass), per-service PG roles, Sentin8:Bus events (`email8:smtp:message:received`, `email8:mail:email:ingested`, `email8:mail:thread:merged`), Sentin8:Storage for all blobs, Sentin8:Auth SASL bridge (no local passwords).
 - **Vertical registry** - catalog.json + vertical-registry.json for `sentin8-cli vertical init/enroll`.
 
-### Known limitations (tracked in BACKLOG.md)
+### Known limitations (design gaps, documented in the design docs)
 - IMAP FETCH/SEARCH/STORE/APPEND, POP3/ManageSieve sessions, DKIM signing, DMARC/TLS-Report generation, and remote delivery - all delivered in 0.2.0.
 - Webmail Flutter app is Epic 6.

@@ -37,8 +37,7 @@ email8/
 │   ├── access/          # IMAP/POP3/Sieve/DAV
 │   └── apps/            # auto-config + well-knowns
 ├── design/              # technical design docs (read these first)
-├── BACKLOG.md           # epics & stories
-└── vertical-registry.json
+├── vertical-registry.json
 ```
 
 ## Build & test
@@ -67,8 +66,9 @@ make start        # via root Makefile → Sentin8:Captain
 
 ## Status
 
-P0/P1 complete (skeleton + core flows). See `BACKLOG.md` for the Epic 3-6
-roadmap (DKIM signing, remote delivery, full IMAP parity, POP3/Sieve,
+P0/P1 complete (skeleton + core flows). The `design/` technical
+design documents describe the full target state, including the Epic 3-6
+surface (DKIM signing, remote delivery, full IMAP parity, POP3/Sieve,
 groupware, webmail).
 
 ---
