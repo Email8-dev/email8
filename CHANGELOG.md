@@ -218,7 +218,7 @@ e system resolver.
 - **Store JMAP set methods** - Email/set (keywords + mailbox re-place + destroy with tombstones), Mailbox/set (create with id allocation, update name/subscribe, destroy with mailboxHasEmail guard), Identity/get, PushSubscription/get.
 - **Store internal endpoints** - mailbox email listing (imap_uid order), email keywords set/clear with changelog, email copy with uid allocation, raw append (blob + ingest in one call), Sieve script CRUD + activate.
 - **Real WebPush (RFC 8291)** - ECDH P-256 + HKDF-SHA256 content-key derivation, aes128gcm framing (salt|rs|idlen), AEAD seal with header AAD; polling delivery worker over `email8_push_subscriptions`.
-- **Mta admin pages** - queue, dkim, reports, spam (policy row), hooks (stage scripts/milters/HTTP), domains - RFW definitions + data endpoints, registered in the vertical catalog.
+- **Mta admin pages** - queue, dkim, reports, spam (policy row), hooks (stage scripts/milters/HTTP), domains - SDUI definitions + data endpoints, registered in the vertical catalog.
 
 ### Fixed
 - FTRL classifier learned inverted weights (missing z-accumulator; sign error in the L1 solve) - now a correct FTRL-Proximal with persisted `zs` state.
