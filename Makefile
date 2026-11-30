@@ -87,8 +87,15 @@ status: ## Per-repo HEADs
 # running fleet via their own group start; `make stop` here stops only
 # this group's instances (the captain and the platform stay up).
 SERVICE_TYPES := $(patsubst %,email8:%,$(SERVICES))
+# `captain start` takes ONE comma-separated token string (e.g.
+# `email8:access,email8:gate,email8:mta,email8:store`), NOT one arg per
+# service. SERVICE_TYPES above is space-separated for `patsubst`/loops;
+# SERVICE_TYPES_CSV is the single comma-joined argument the CLI parses.
+comma := ,
+space := $(subst ,, )
+SERVICE_TYPES_CSV := $(subst $(space),$(comma),$(SERVICE_TYPES))
 PLATFORM_BASE := sentin8:acme,sentin8:auth,sentin8:proxy,sentin8:bus,sentin8:sys,sentin8:bff,sentin8:web
-GROUP_SCOPE := $(PLATFORM_BASE),$(SERVICE_TYPES)
+GROUP_SCOPE := $(PLATFORM_BASE),$(SERVICE_TYPES_CSV)
 
 # Tree anchors (RS §4.5.1 discipline): the sibling sentin8-cli, the root
 # .env, ONE absolute tree run dir, and the binary-prefix chain covering
@@ -125,8 +132,8 @@ if [ "$$INFRA_UP" != "yes" ]; then \
 		done; \
 	fi; \
 	if $(CLI_RUN) captain services --no-infra >/dev/null 2>&1; then \
-		echo "→ captain up — starting email8 via API (idempotent): $(SERVICE_TYPES)"; \
-		$(CLI_RUN) captain start $(SERVICE_TYPES); \
+		echo "→ captain up — starting email8 via API (idempotent): $(SERVICE_TYPES_CSV)"; \
+		$(CLI_RUN) captain start $(SERVICE_TYPES_CSV); \
 	else \
 		echo "→ captain down — scoped boot (platform base + email8, STARTSCOPE-1)"; \
 		export SENTIN8_SERVICES="$(GROUP_SCOPE)"; \
