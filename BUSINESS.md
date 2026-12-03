@@ -1,6 +1,6 @@
 # email8/ - Email Vertical Group
 
-> Secure Post-Quantum-Safe Email Platform That Heals and Scales Itself.
+> Autonomous, Quantum-Safe, Ultra-Low-Latency Email Delivery
 
 > Business requirements & functionality of the Email vertical at the
 > GROUP level. Service-level BUSINESS docs live in each repo.
