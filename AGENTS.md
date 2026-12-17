@@ -10,7 +10,7 @@
 
 - Domain unit: **vertical**. GitHub org: `Email8-dev`.
 - Group version: `VERSION` = `1.0.0` (group `CHANGELOG.md` carried).
-- Platform facade: `sentin8` git tag `sdk-v1.1.5`. Group facade: `email8-sdk`,
+- Platform facade: `sentin8` git tag `sdk-v1.0.6`. Group facade: `email8-sdk`,
   current tag `email8-v1.0.3`.
 - Registry: `catalog.json` (group root).
 
@@ -33,7 +33,7 @@
 - Group make targets: `build` (`build-sdk` -> `build-services`), `test`,
   `test-openapi`, `clean`, `enroll`, `status`, `start`, `stop`.
 - Compile only via make targets; stamped builds; no direct `cargo` calls.
-- Dependencies: `sentin8` git tag `sdk-v1.1.5`, `email8` git tag
+- Dependencies: `sentin8` git tag `sdk-v1.0.6`, `email8` git tag
   `email8-v1.0.3` - tags only.
 - Per-service PostgreSQL role (`email8_{service}_service`, database
   `email8`), `bypass_rls: false`.
