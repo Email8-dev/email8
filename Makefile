@@ -115,7 +115,7 @@ export SENTIN8_LOG_DIR="$(TREE_ROOT)/logs"; \
 export SENTIN8_CAPTAIN_SOCK="$(SENTIN8_RUN_DIR)/captain.sock"
 endef
 
-start: ## Start THIS group: platform base + email8 (STARTSCOPE-1; captain boots scoped or joins live)
+start: ## Start THIS group: platform base + email8 (captain boots scoped or joins live)
 	@test -f $(ROOT_ENV) || { echo "ERROR: no $(ROOT_ENV) — copy .env.example" >&2; exit 1; }
 	export SENTIN8_PG_POOL_MAX=$${SENTIN8_PG_POOL_MAX:-8}; \
 	set -a; . $(ROOT_ENV); set +a; \
@@ -135,7 +135,7 @@ if [ "$$INFRA_UP" != "yes" ]; then \
 		echo "→ captain up — starting email8 via API (idempotent): $(SERVICE_TYPES_CSV)"; \
 		$(CLI_RUN) captain start $(SERVICE_TYPES_CSV); \
 	else \
-		echo "→ captain down — scoped boot (platform base + email8, STARTSCOPE-1)"; \
+		echo "→ captain down — scoped boot (platform base + email8)"; \
 		export SENTIN8_SERVICES="$(GROUP_SCOPE)"; \
 		$(CLI_RUN) captain start; \
 	fi

@@ -40,7 +40,7 @@ All notable changes to the email8 vertical are documented here.
   procedure with smoke-test SQL, troubleshooting quick reference.
 
 ### Changed
-- **Binary-sourced vertical registration (CLI REG-1..8)** - vertical
+- **Binary-sourced vertical registration (CLI)** - vertical
   registry files slimmed to services+apps (+ legitimate declarative
   `valkey` ACL / `event_triggers` where used) - deployment topology only;
   registration data comes from the binaries via `--print-registration`:
@@ -58,14 +58,14 @@ All notable changes to the email8 vertical are documented here.
   `init.sql` ordering bug: `sentin8_current_account_id()`/
   `sentin8_is_env_admin()` were defined after the first policy referencing
   them - worked only because other verticals had created them earlier on
-  the shared DB. REG-7 deduplicated the service identity itself:
+  the shared DB. deduplicated the service identity itself:
   `binary` and `subdomain` default to `service_type` (identical in 47/47
   and 35/35 services platform-wide) - the six vertical registries now
   declare bare `service_type` + topology overrides; only the sentin8
   platform registry keeps explicit short-subdomain overrides
   (`auth`, `db`, `sys`). Verified: init+enroll green for all 6 verticals,
   subdomains resolved in `sentin8.vertical_services`, captain catalog
-  topology (gate fixed_port 8103) intact. REG-8 removed
+  topology (gate fixed_port 8103) intact. removed
   `start_priority` from all vertical registries (26 declarations; tier
   ordering is platform-core machinery - verticals lazy-init their
   dependencies, so the boot-tier barrier was dead time; default 40 and
